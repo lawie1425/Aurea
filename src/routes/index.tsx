@@ -1,23 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {ArrowRight,ArrowLeft,Sparkles} from 'lucide-react';
+import {useRef} from 'react';
+import {categories,products,heroImage,pageHead} from '@/lib/catalog';
+import {ProductCard,TrustBar} from '@/components/store';
+export const Route=createFileRoute('/')({head:()=>({...pageHead('Little luxuries. Everyday beauty.','Discover thoughtfully curated skincare, makeup and accessories. A little glow, a little gold, and a little more you.','/',heroImage),scripts:[{type:'application/ld+json',children:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Auréa',description:'Thoughtfully curated beauty and accessories'})}]}),component:Home});
+function Home(){const carousel=useRef<HTMLDivElement>(null);return <main id="main"><section className="hero"><img className="hero-photo" src={heroImage} alt="Sunlit skincare bottles, gold hoops and silk on a travertine plinth" width={1536} height={1024} fetchPriority="high"/><div className="hero-copy"><div className="eyebrow"><span/> THE ART OF EVERYDAY BEAUTY</div><h1>Little luxuries.<br/><em>Everyday you.</em></h1><p>Beauty that feels like you. Discover thoughtfully<br className="desktop-break"/> curated cosmetics and accessories for your<br className="desktop-break"/> everyday moments.</p><Link className="button-dark" to="/collections/$category" params={{category:'all'}}>Discover the collection <ArrowRight size={17}/></Link><span className="hero-footnote">A little glow. A little gold. A little more you.</span></div><div className="hero-bottom"><span>THE EVERYDAY EDIT — VOL. 01</span><span>Considered essentials. Effortless beauty.</span></div></section><div className="editorial-strip"><span>BEAUTY, BUT MAKE IT PERSONAL</span><Sparkles size={15}/><span>LESS ROUTINE. MORE RITUAL.</span><Sparkles size={15}/><span>YOUR EVERYDAY, ELEVATED</span><Sparkles size={15}/><span>BEAUTY, BUT MAKE IT PERSONAL</span></div>
+ <section className="section-wrap category-section"><div className="section-heading"><div><span className="eyebrow">FIND YOUR EVERYDAY FAVORITES</span><h2>A world of <em>little luxuries.</em></h2></div><Link className="text-link" to="/collections/$category" params={{category:'all'}}>Explore all <ArrowRight size={16}/></Link></div><div className="category-grid">{categories.map(c=><Link to="/collections/$category" params={{category:c.slug}} className="category-card" key={c.slug}><div className="category-image"><img src={c.image} alt={`${c.name} collection in warm natural light`} width={540} height={720} loading="lazy"/><span className="category-arrow"><ArrowRight size={19}/></span></div><h3>{c.name}</h3><p>{c.note}</p></Link>)}</div></section>
+ <section className="section-wrap bestsellers-section"><div className="section-heading"><div><span className="eyebrow">LOVED FOR A REASON</span><h2>Your next <em>obsession.</em></h2></div><div className="carousel-controls"><Link className="text-link" to="/collections/$category" params={{category:'bestsellers'}}>Shop bestsellers <ArrowRight size={16}/></Link><button className="circle-button" aria-label="Previous products" onClick={()=>carousel.current?.scrollBy({left:-310,behavior:'smooth'})}><ArrowLeft size={16}/></button><button className="circle-button" aria-label="Next products" onClick={()=>carousel.current?.scrollBy({left:310,behavior:'smooth'})}><ArrowRight size={16}/></button></div></div><div ref={carousel} className="product-carousel">{[products[0],products[2],products[4],products[5],products[1],products[3],products[6],products[7]].map(p=>p&&<ProductCard key={p.slug} product={p}/>)}</div></section>
+ <TrustBar/><section className="story-banner"><div className="story-photo"><img src={categories[0]?.image} alt="Thoughtfully curated skincare on natural stone" width={540} height={720} loading="lazy"/></div><div className="story-copy"><span className="eyebrow">MORE THAN BEAUTY</span><h2>Not more things.<br/><em>More meaning.</em></h2><p>We believe the smallest moments can feel extraordinary. A morning ritual. Your favorite pair of hoops. The bag that goes everywhere with you.</p><p>Auréa is a thoughtfully curated world of beauty and accessories. Less noise. More of what makes you, you.</p><Link to="/about" className="text-link">Meet Auréa <ArrowRight size={17}/></Link></div></section>
+ <section className="reviews section-wrap"><span className="eyebrow">LITTLE LUXURIES. BIG LOVE.</span><h2>Good things, <em>shared.</em></h2><div className="reviews-grid">{[{quote:'The lip oil is my new everyday essential. The perfect little glow, without feeling like too much.',name:'Sofia M.',product:'Hydrating Lip Oil'},{quote:'These hoops go with absolutely everything. A small detail that makes me feel a little more put together.',name:'Amelia R.',product:'Everyday Gold Hoops'},{quote:'Beautifully simple. From the packaging to the products, everything feels so considered.',name:'Chloe D.',product:'Vitamin C Glow Serum'}].map(r=><article key={r.name}><span className="stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><strong>{r.name}</strong><p>{r.product}</p></article>)}</div><p className="sample-note">Illustrative reviews for this preview collection.</p></section></main>}

@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack Start file routes with shared storefront chrome in the root layout; this keeps navigation and route SEO consistent.
+- Keep the illustrative catalog and cart calculations in src/lib/catalog.ts; no real orders or payments occur until Shopify is connected.
